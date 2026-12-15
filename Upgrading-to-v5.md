@@ -36,5 +36,5 @@ Not breaking, but worth knowing when you upgrade:
 | --- | --- |
 | An empty Kusto `string` can map to `null` for nullable `string` properties (`ConvertEmptyNullableStringsToNull`) | [[Working with Configuration]] |
 | The Kusto emulator works with the same configuration as a cluster in Azure, also for ingestion | [[Working with Configuration]] |
-| `ExecuteCommand` takes options: a timeout and logging of query parameters (`AtcCommandOptions`) | [[Working with Query Options]] |
+| `ExecuteCommand` takes options: a timeout, logging of query parameters, and retries when the cluster throttles the command (`AtcCommandOptions`) | [[Working with Query Options]] |
 | ATCK303 accepts collections, records and classes for a `dynamic` parameter | [[Analyzer Rules]] |

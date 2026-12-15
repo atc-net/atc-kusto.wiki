@@ -98,7 +98,7 @@ Each method with an `options` parameter also has an overload without it.
 
 | Method | Retried | Throws on failure | Page |
 | --- | --- | --- | --- |
-| `ExecuteCommand` | No | Yes | [[Working with Queries]] |
+| `ExecuteCommand` | Only when throttled, with `ThrottledRetryDelays` set | Yes | [[Working with Queries]] |
 | `ExecuteQuery` | Yes | Yes, after the retries | [[Working with Queries]] |
 | `ExecutePagedQuery` | Yes, every page | Yes; `null` only for an unreadable continuation token | [[Working with Paged Queries]] |
 | `ExecuteStreamingQuery` | No | Yes, possibly after some rows | [[Working with Streaming Queries]] |
@@ -166,6 +166,7 @@ See [Command options](Working-with-Query-Options#-command-options).
 | --- | --- | --- |
 | `CommandTimeout` | `TimeSpan?` | cluster default (10 minutes) |
 | `LogQueryParameters` | `bool` | `false` |
+| `ThrottledRetryDelays` | `IReadOnlyList<TimeSpan>?` | `null` (not retried) |
 
 ### AtcPagedQueryOptions
 

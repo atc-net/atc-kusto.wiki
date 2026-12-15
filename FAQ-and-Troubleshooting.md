@@ -65,6 +65,10 @@ Kusto limits a result to 500,000 rows or 64 MB by default. Direct streaming hand
 
 Temporary errors are retried 3 times (after 3, 6 and 12 seconds). Sign-in failures are always retried, because a temporary one can't be told apart from a wrong credential. Errors that retrying can't fix, such as a misspelled column, fail at once. See [[Working with Retries]].
 
+#### 🚨 A command fails with `KustoRequestThrottledException`
+
+The cluster is already running as many commands of that kind as it allows, e.g. one ingestion at a time on the smallest clusters. Set `ThrottledRetryDelays` to wait and try again. See [Retrying throttled commands](Working-with-Query-Options#retrying-throttled-commands).
+
 #### 🚨 A paged query repeats or skips rows
 
 The stored result expired and the query ran again, on data that has changed in the meantime. Sort paged queries with an `order by` that includes a unique column. See [When the stored result has expired](Working-with-Paged-Queries#-when-the-stored-result-has-expired).
