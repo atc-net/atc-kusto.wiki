@@ -7,6 +7,7 @@ The `atc-kusto` tool runs Kusto queries, browses databases and tables, manages s
 - [📦 Installation](#-installation)
 - [🔐 Authentication](#-authentication)
 - [📁 Configuration](#-configuration)
+- [🌱 Environment variables](#-environment-variables)
 - [🔌 Connection options](#-connection-options)
 - [🌐 Cluster commands](#-cluster-commands)
 - [🔎 Query command](#-query-command)
@@ -58,6 +59,19 @@ The CLI stores saved clusters and default databases at:
 | Linux/macOS | `~/.local/share/atc-kusto/config.json` |
 
 To use another file, set the `KUSTO_CLI_CONFIG_PATH` environment variable.
+
+---
+
+## 🌱 Environment variables
+
+| Variable | Description |
+|----------|-------------|
+| `ATC_KUSTO_NO_UPDATE_CHECK=1` | Disable the NuGet update check on startup |
+| `KUSTO_CLI_CONFIG_PATH` | Use another config file (see [Configuration](#-configuration)) |
+
+In a terminal, the tool starts with the ATC banner and checks nuget.org for a newer version, for at most 2 seconds. When there is one, it shows the `dotnet tool update -g atc-kusto` command.
+
+The banner and the update check are skipped when the output is redirected (a pipe, a file, a CI log, a coding agent), for `--format json`, `markdown` (`md`), `csv` and `tsv`, and for `-v` and `--version`. With those formats the log lines go to standard error, so standard output holds only the result. The update check is also skipped for `-h` and `--help`, and in CI environments (`CI` set to `true` or `1`).
 
 ---
 
