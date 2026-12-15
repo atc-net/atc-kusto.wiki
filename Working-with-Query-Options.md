@@ -1,6 +1,6 @@
 # 🎛️ Working with Query Options
 
-Query options can be set per call with `AtcQueryOptions` (for `ExecuteQuery`) or `AtcStreamingQueryOptions` (for streaming queries). Paged queries don't take these options.
+Query options can be set per call with `AtcQueryOptions` (for `ExecuteQuery`) or `AtcStreamingQueryOptions` (for streaming queries). Paged queries don't take these options. Commands have their own [command options](#-command-options).
 
 ## 📚 Options
 
@@ -73,3 +73,29 @@ await foreach (var row in processor.ExecuteStreamingQuery(new LargeDataQuery(), 
 ```
 
 For large results, prefer direct streaming: it doesn't keep the rows in memory (see [[Working with Streaming Queries]]).
+
+---
+
+## 🛠 Command options
+
+`ExecuteCommand` takes an `AtcCommandOptions`:
+
+| Option | Kusto request property | What it does |
+| --- | --- | --- |
+| `CommandTimeout` | `servertimeout` | How long the cluster runs the command before it times out. Default: the Kusto default for management commands, 10 minutes. At most 1 hour. |
+| `LogQueryParameters` | `query_log_query_parameters` | Logs the values of the command's query parameters. `.show commands` and `.show commands-and-queries` then show them under `Parameters` in the `ClientRequestProperties` column; without it they show `*****`. Default `false`. |
+
+```csharp
+var options = new AtcCommandOptions
+{
+    CommandTimeout = TimeSpan.FromMinutes(30),
+    LogQueryParameters = true,
+};
+
+await processor.ExecuteCommand(
+    new AppendDailyTotalsCommand(fromUtc, toUtc, deviceIds),
+    options,
+    cancellationToken);
+```
+
+> ⚠️ `LogQueryParameters` stores the values on the cluster, so leave it off for sensitive parameters.

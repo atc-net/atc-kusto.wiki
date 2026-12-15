@@ -51,7 +51,7 @@ Queued ingestion is batched by the cluster: by default it can take up to 5 minut
 
 #### 🚨 `InvalidOperationException` on the first ingestion
 
-The connection has no `HostAddress` or no `Credential`. A connection configured with only a `ConnectionString` can query, but not ingest.
+The connection has no `HostAddress`, or no `Credential` for an address that is not `http://`. A connection configured with only a `ConnectionString` can query, but not ingest.
 
 ---
 
@@ -68,6 +68,10 @@ Temporary errors are retried 3 times (after 3, 6 and 12 seconds). Sign-in failur
 #### 🚨 A paged query repeats or skips rows
 
 The stored result expired and the query ran again, on data that has changed in the meantime. Sort paged queries with an `order by` that includes a unique column. See [When the stored result has expired](Working-with-Paged-Queries#-when-the-stored-result-has-expired).
+
+#### 🚨 A `string?` property is `""` instead of `null`
+
+Kusto's `string` type has no null, so a missing value arrives as `""`. Turn on `ConvertEmptyNullableStringsToNull` to map it to `null` for nullable `string` properties. See [Empty strings as null](Working-with-Configuration#empty-strings-as-null).
 
 ---
 
@@ -99,7 +103,7 @@ The local check only finds syntax errors. An unknown table or column (a semantic
 
 ### ❔ Which .NET versions are supported?
 
-Atc.Kusto 4.x targets `net10.0`, so it needs .NET 10 or later. 3.x targeted .NET 9. See [[Upgrading to v4]].
+Atc.Kusto 4.0 and later target `net10.0`, so they need .NET 10 or later. 3.x targeted .NET 9. See [[Upgrading to v4]].
 
 ### ❔ Do I need a separate package for the analyzer?
 
@@ -107,7 +111,7 @@ No. The analyzer is bundled in the `Atc.Kusto` package and runs as soon as you r
 
 ### ❔ Can I use the library with a connection string?
 
-Yes, for queries and commands. Ingestion needs `HostAddress` and `Credential`. See [Connection strings](Working-with-Configuration#-connection-strings).
+Yes, for queries and commands. Ingestion needs `HostAddress`, and a `Credential` unless the address is `http://`. See [Connection strings](Working-with-Configuration#-connection-strings).
 
 ### ❔ Does the CLI support ingestion?
 
@@ -123,7 +127,7 @@ No, Kusto ingestion is at least once. A `Failed` result after a timeout doesn't 
 
 ### ❔ How do I test code that uses Atc.Kusto?
 
-Replace `IKustoProcessor` or `IKustoIngestor` with a mock (for example NSubstitute) in unit tests. To test the waits between retries, register a fake `TimeProvider` (see [The clock behind the retries](Working-with-Retries#-the-clock-behind-the-retries)). To check real ingestion behaviour, run the [ingestion sample](Samples) against a writable cluster.
+Replace `IKustoProcessor` or `IKustoIngestor` with a mock (for example NSubstitute) in unit tests. To test the waits between retries, register a fake `TimeProvider` (see [The clock behind the retries](Working-with-Retries#-the-clock-behind-the-retries)). To check real ingestion behaviour, run the [ingestion sample](Samples) against a writable cluster. To run queries and commands without a cluster in Azure, use the [Kusto emulator](Working-with-Configuration#-using-the-kusto-emulator).
 
 ---
 

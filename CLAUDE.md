@@ -15,6 +15,7 @@ This wiki repository contains **documentation pages only** (markdown files). The
 | `Home.md` | Landing page with features and a quick start |
 | `_Sidebar.md` | Navigation sidebar (GitHub wiki convention) |
 | `Getting-Started-*.md` | Setup tutorials (Basic, CLI) |
+| `Upgrading-to-v5.md` | Breaking changes from 4.x |
 | `Upgrading-to-v4.md` | Breaking changes from 3.x |
 | `Working-with-*.md` | Feature documentation (Configuration, Queries, Paging, Streaming, Ingestion, Retries, Cancellation, …) |
 | `API-Reference.md` | Public types and signatures |

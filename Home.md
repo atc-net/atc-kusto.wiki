@@ -2,7 +2,7 @@
 
 A .NET library for running Kusto queries and commands against Azure Data Explorer, and for ingesting data into it. Queries live in `.kusto` files next to typed C# records, are checked at compile time by a bundled analyzer, and run through one injectable `IKustoProcessor`.
 
-> ⬆️ Upgrading from 3.x? See [[Upgrading to v4]].
+> ⬆️ Upgrading from 4.x? See [[Upgrading to v5]]. From 3.x? See [[Upgrading to v4]] first.
 
 ## ✨ Key Features
 
@@ -87,7 +87,7 @@ See [[Getting Started with Basic]] for the full walkthrough, or [[Getting Starte
 ## 📋 Requirements
 
 - **.NET 10** or later (the package targets `net10.0`)
-- For ingestion: a connection with `HostAddress` and a `Credential`, and a table (with a JSON ingestion mapping for JSON data). See [[Working with Ingestion]].
+- For ingestion: a connection with `HostAddress` and a `Credential` (not needed for an `http://` address), and a table (with a JSON ingestion mapping for JSON data). See [[Working with Ingestion]].
 
 ## 🏗️ Packages and projects
 

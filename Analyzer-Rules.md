@@ -97,6 +97,8 @@ Customers
 
 A parameter's C# type doesn't match its Kusto type, e.g. a `string` property for a `long` parameter. This causes runtime errors or wrong results.
 
+A `dynamic` parameter accepts every type that is sent as JSON: collections, arrays, dictionaries, records, classes and `object`. A scalar, such as a `string`, `long`, `Guid` or enum, is reported. For a `string` that holds JSON, declare the parameter as `string` and call `parse_json()` on it.
+
 📄 [Full description](https://github.com/atc-net/atc-kusto/blob/main/docs/rules/ATCK303.md)
 
 ### ATCK304: Parameter order mismatch

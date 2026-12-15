@@ -22,7 +22,7 @@
 
 ## 📋 Requirements
 
-- The connection must be configured with **both `HostAddress` and a `Credential`**. A `ConnectionString`-only or credential-less connection can query but not ingest; the first ingest call throws `InvalidOperationException`.
+- The connection must be configured with **both `HostAddress` and a `Credential`**. A `ConnectionString`-only or credential-less connection can query but not ingest; the first ingest call throws `InvalidOperationException`. The exception is an `http://` address such as the [Kusto emulator](Working-with-Configuration#-using-the-kusto-emulator), where the `Credential` is not used and not needed.
 - The target table must exist. For JSON payloads it also needs a **JSON ingestion mapping**, referenced by name.
 - Real streaming needs streaming ingestion enabled on the cluster and a streaming ingestion policy on the table or database (`.alter table MyTable policy streamingingestion enable`).
 
@@ -83,7 +83,7 @@ Only these throw:
 | ----------------------------- | ------------------------------------------------------------------------------------------------------- |
 | `ArgumentNullException`       | `rows`, `data`, `blobUri` or `target` is `null`.                                                        |
 | `ArgumentException`           | Invalid request: missing table name, JSON format without `MappingReference`, in-memory rows with a format other than `Json`/`MultiJson`, `EnableTracking` with `Streaming`, no resolvable database, a non-seekable stream, a relative blob URI, more than 10 MB for `Streaming`. The target is checked before any data is read; the 10 MB limit for in-memory rows is checked once they are serialized. |
-| `InvalidOperationException`   | The connection has no `HostAddress` or `Credential`.                                                    |
+| `InvalidOperationException`   | The connection has no `HostAddress`, or no `Credential` for an address that is not `http://`.           |
 | `OperationCanceledException`  | Your `CancellationToken` was cancelled. The original exception, if any, is the `InnerException`.        |
 
 `KustoIngestionResult` also carries:

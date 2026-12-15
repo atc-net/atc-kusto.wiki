@@ -102,6 +102,44 @@ Customers
 | where isnull(customerId) or CustomerKey == customerId
 ```
 
+### `Guid` parameters
+
+A `Guid` is sent as a `guid` literal, so declare it as `guid`:
+
+```kusto
+declare query_parameters (
+    deviceId:guid)
+;
+Devices
+| where DeviceId == deviceId
+```
+
+### Lists and objects
+
+A collection, array, dictionary, record or class is serialized to JSON and sent as a `dynamic` literal, so declare it as `dynamic`. An `IReadOnlyList<string>` with `device-1` and `device-2` is sent as `dynamic(["device-1","device-2"])`, and an empty list as `dynamic([])`:
+
+```kusto
+declare query_parameters (
+    deviceIds:dynamic)
+;
+Devices
+| where DeviceId in (deviceIds)
+```
+
+### Parameters in commands
+
+A management command (`KustoCommand`) can declare query parameters in the same way, for example in the query part of `.set-or-append`:
+
+```kusto
+.set-or-append DailyTotals <|
+    declare query_parameters (
+        fromUtc:datetime,
+        toUtc:datetime,
+        deviceIds:dynamic)
+    ;
+    CalculateDailyTotals(fromUtc, toUtc, deviceIds)
+```
+
 ---
 
 ## 📖 Reading the result yourself
@@ -262,7 +300,7 @@ app.MapGet(
 | `ExecuteQuery` | A `KustoQuery<T>` or your own `IKustoQuery<T>`: the whole result at once. Takes optional [query options](Working-with-Query-Options). |
 | `ExecutePagedQuery` | A `KustoQuery<T>`, one page at a time. See [[Working with Paged Queries]]. |
 | `ExecuteStreamingQuery` / `ExecuteBufferedStreamingQuery` | A `KustoStreamingQuery<T>`. See [[Working with Streaming Queries]]. |
-| `ExecuteCommand` | A `KustoCommand`, which returns nothing. |
+| `ExecuteCommand` | A `KustoCommand`, which returns nothing. Takes optional [command options](Working-with-Query-Options#-command-options). |
 
 To run a query against another named connection or database, see [Named connections and per-call databases](Working-with-Configuration#-named-connections-and-per-call-databases).
 

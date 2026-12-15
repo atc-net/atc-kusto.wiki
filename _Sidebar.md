@@ -4,6 +4,7 @@
 
 - 🚀 [[Getting Started with Basic]]
 - 🖥️ [[Getting Started with CLI]]
+- ⬆️ [[Upgrading to v5]]
 - ⬆️ [[Upgrading to v4]]
 
 ## 🔎 Queries

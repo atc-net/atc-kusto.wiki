@@ -67,6 +67,7 @@ Injected for the default connection, or created with `IKustoProcessorFactory`.
 ```csharp
 Task ExecuteCommand(
     IKustoCommand command,
+    AtcCommandOptions? options,                     // optional overload
     CancellationToken cancellationToken = default);
 
 Task<T?> ExecuteQuery<T>(
@@ -138,6 +139,7 @@ The connection settings. See the [AtcKustoOptions reference](Working-with-Config
 | `PagedResultExpiration` | `TimeSpan` | 1 hour |
 | `SerializerOptions` | `JsonSerializerOptions` (read-only) | camelCase defaults |
 | `ConfigureSerializerOptions(Action<JsonSerializerOptions>)` | method | |
+| `ConvertEmptyNullableStringsToNull` | `bool` | `false` |
 
 ### AtcQueryOptions and AtcStreamingQueryOptions
 
@@ -155,6 +157,15 @@ Both derive from `AtcQueryOptionsBase`. See [[Working with Query Options]].
 | `OptionalFrames` | `FrameHeaders` | `None` (buffered streaming reads all frames) | streaming |
 
 `FrameHeaders` is a flags enum: `None`, `DataSetHeader`, `TableHeader`, `CompletionSummary`, `All`.
+
+### AtcCommandOptions
+
+See [Command options](Working-with-Query-Options#-command-options).
+
+| Member | Type | Default |
+| --- | --- | --- |
+| `CommandTimeout` | `TimeSpan?` | cluster default (10 minutes) |
+| `LogQueryParameters` | `bool` | `false` |
 
 ### AtcPagedQueryOptions
 
