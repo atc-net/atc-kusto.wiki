@@ -56,6 +56,7 @@ A class or record that inherits from `KustoScript` has no `.kusto` file with the
 
 - **Fix:** add the `.kusto` file next to the record (same name, same folder/namespace), or use the code fix, which creates a stub with an example query.
 - **Base classes:** a class that inherits from `KustoScript` but shouldn't have its own `.kusto` file (a base for other queries) must be `abstract`.
+- **Text from code:** a class that overrides `GetQueryText()` needs no `.kusto` file and isn't reported, unless the override calls `base.GetQueryText()` to read the file (see [Building the command text in code](Working-with-Commands#-building-the-command-text-in-code)).
 
 📄 [Full description](https://github.com/atc-net/atc-kusto/blob/main/docs/rules/ATCK301.md)
 
@@ -128,6 +129,8 @@ A property of `T` isn't in `| project`, so it always gets its default value. Sup
 ### ATCK308: Missing final project
 
 The query doesn't end with an explicit `| project`, so the analyzer can't compare its columns with `T`. Suppress it when, for example, a final `| summarize` defines the output columns.
+
+A `KustoCommand<T>` isn't reported, because many commands return fixed columns. When a `.show` command does end with a `| project`, the other projection rules check it. In other commands, such as `.set-or-append X <| ...`, the `| project` belongs to the query inside the command, so it isn't checked.
 
 📄 [Full description](https://github.com/atc-net/atc-kusto/blob/main/docs/rules/ATCK308.md)
 

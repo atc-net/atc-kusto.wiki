@@ -11,7 +11,7 @@ Queries (`ExecuteQuery`, and every page of `ExecutePagedQuery`) are retried auto
 | `ExecuteQuery` | ✅ Yes |
 | `ExecutePagedQuery` (every page) | ✅ Yes |
 | The cluster health check (an ordinary query) | ✅ Yes |
-| `ExecuteCommand` | ❌ No, unless the cluster throttles it and you set the waits (see [Retrying throttled commands](Working-with-Query-Options#retrying-throttled-commands)) |
+| `ExecuteCommand` | ❌ No, unless the cluster throttles it and you set the waits (see [Retrying throttled commands](Working-with-Commands#-retrying-throttled-commands)) |
 | `ExecuteStreamingQuery` / `ExecuteBufferedStreamingQuery` | ❌ No |
 | Ingestion | ❌ No: the Ingest V2 SDK retries on its own |
 

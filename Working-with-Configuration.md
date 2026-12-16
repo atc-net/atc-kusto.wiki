@@ -179,7 +179,7 @@ builder.Services.ConfigureAzureDataExplorer(options =>
 });
 ```
 
-It only changes values from `string` columns that map to a nullable `string` property, matched by JSON property name (so `[JsonPropertyName]` works). Non-nullable strings, whitespace, values in `dynamic` columns and ingestion are unchanged. It applies to queries, paged queries and streaming queries, including your own mapping with `ReadObjects<T>()` or `ReadObject<T>()` when you pass the connection's `SerializerOptions`.
+It only changes values from `string` columns that map to a nullable `string` property, matched by JSON property name (so `[JsonPropertyName]` works). Non-nullable strings, whitespace, values in `dynamic` columns and ingestion are unchanged. So are the properties of a type that is compiled without nullable reference types, because there `string` doesn't say whether it can be null. It applies to queries, paged queries and streaming queries, including your own mapping with `ReadObjects<T>()` or `ReadObject<T>()` when you pass the connection's `SerializerOptions`.
 
 > ⚠️ It is off by default because an empty string can be a real value. Like the other serializer settings, set it during registration.
 

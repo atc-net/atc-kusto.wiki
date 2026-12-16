@@ -1,6 +1,6 @@
 # 📝 Working with Queries
 
-This page shows how to add a Kusto query or command to your project, define its parameters, map its result, and execute it.
+This page shows how to add a Kusto query to your project, define its parameters, map its result, and execute it.
 
 ## 📑 Contents
 
@@ -25,7 +25,8 @@ The record derives from one of these base types:
 
 | Base type                | Description                                                                                       |
 | ------------------------ | ------------------------------------------------------------------------------------------------- |
-| `KustoCommand`           | A Kusto command that doesn't produce an output. Run it with `ExecuteCommand`.                     |
+| `KustoCommand`           | A Kusto command that doesn't produce an output. Run it with `ExecuteCommand` (see [[Working with Commands]]). |
+| `KustoCommand<T>`        | A Kusto command whose rows are returned as an array, `T[]`. Run it with `ExecuteCommand`.         |
 | `KustoQuery<T>`          | A Kusto query whose rows are returned as an array, `T[]`. Run it with `ExecuteQuery` or `ExecutePagedQuery`. |
 | `KustoStreamingQuery<T>` | A Kusto query whose rows are returned one at a time (see [[Working with Streaming Queries]]).      |
 
@@ -126,19 +127,7 @@ Devices
 | where DeviceId in (deviceIds)
 ```
 
-### Parameters in commands
-
-A management command (`KustoCommand`) can declare query parameters in the same way, for example in the query part of `.set-or-append`:
-
-```kusto
-.set-or-append DailyTotals <|
-    declare query_parameters (
-        fromUtc:datetime,
-        toUtc:datetime,
-        deviceIds:dynamic)
-    ;
-    CalculateDailyTotals(fromUtc, toUtc, deviceIds)
-```
+Commands can declare query parameters in the same way (see [[Working with Commands]]).
 
 ---
 
@@ -300,7 +289,7 @@ app.MapGet(
 | `ExecuteQuery` | A `KustoQuery<T>` or your own `IKustoQuery<T>`: the whole result at once. Takes optional [query options](Working-with-Query-Options). |
 | `ExecutePagedQuery` | A `KustoQuery<T>`, one page at a time. See [[Working with Paged Queries]]. |
 | `ExecuteStreamingQuery` / `ExecuteBufferedStreamingQuery` | A `KustoStreamingQuery<T>`. See [[Working with Streaming Queries]]. |
-| `ExecuteCommand` | A `KustoCommand`, which returns nothing. Takes optional [command options](Working-with-Query-Options#-command-options). |
+| `ExecuteCommand` | A `KustoCommand`, which returns nothing, or a `KustoCommand<T>`, which returns its rows. See [[Working with Commands]]. Takes optional [command options](Working-with-Commands#-command-options). |
 
 To run a query against another named connection or database, see [Named connections and per-call databases](Working-with-Configuration#-named-connections-and-per-call-databases).
 

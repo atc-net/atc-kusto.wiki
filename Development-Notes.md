@@ -35,8 +35,8 @@ The solution targets .NET 10 (`net10.0`, set in `Directory.Build.props`); the an
 
 ## 🧩 Architecture
 
-- **Scripts:** queries and commands are embedded `.kusto` resources paired with C# records (`KustoCommand`, `KustoQuery<T>`, `KustoStreamingQuery<T>`). Record properties become camelCase Kusto parameters.
-- **Handlers:** `src/Atc.Kusto/Handlers/Internal/` has one handler per execution style: `SimpleQueryHandler`, `SimpleCommandHandler`, `StreamingQueryHandler`, `BufferedStreamingQueryHandler`, and `ExistingPagedStoredQueryHandler` / `NewPagedStoredQueryHandler` for paging.
+- **Scripts:** queries and commands are embedded `.kusto` resources paired with C# records (`KustoCommand`, `KustoCommand<T>`, `KustoQuery<T>`, `KustoStreamingQuery<T>`). Record properties become camelCase Kusto parameters.
+- **Handlers:** `src/Atc.Kusto/Handlers/Internal/` has one handler per execution style: `SimpleQueryHandler`, `SimpleCommandHandler`, `SimpleCommandHandler<T>`, `StreamingQueryHandler`, `BufferedStreamingQueryHandler`, and `ExistingPagedStoredQueryHandler` / `NewPagedStoredQueryHandler` for paging.
 - **Factories:** `ScriptHandlerFactory` creates handlers, `KustoProcessorFactory` creates processors, and `KustoClientProvider` caches the SDK clients per connection.
 - **Registration:** `ConfigureAzureDataExplorer` registers everything with `TryAdd`, so calling it once per connection is safe.
 - **Retries:** a Polly resilience pipeline for queries, using the registered `TimeProvider`.

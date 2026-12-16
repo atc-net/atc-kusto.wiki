@@ -14,6 +14,7 @@
 - 📄 [[Working with Paged Queries]]
 - 🌊 [[Working with Streaming Queries]]
 - 🎛️ [[Working with Query Options]]
+- 🛠 [[Working with Commands]]
 
 ## 📥 Ingestion
 

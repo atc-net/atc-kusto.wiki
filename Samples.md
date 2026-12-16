@@ -6,7 +6,7 @@ The repository has six runnable samples in the [`sample`](https://github.com/atc
 | --- | --- |
 | [Atc.Kusto.Api.Sample](https://github.com/atc-net/atc-kusto/tree/main/sample/Atc.Kusto.Api.Sample) | Configuring the library in a minimal API: queries, paged queries, streaming endpoints and an ingestion endpoint. |
 | [Atc.Kusto.Api.Client.Sample](https://github.com/atc-net/atc-kusto/tree/main/sample/Atc.Kusto.Api.Client.Sample) | A client that reads the API sample's paged and streaming endpoints. |
-| [Atc.Kusto.Sample](https://github.com/atc-net/atc-kusto/tree/main/sample/Atc.Kusto.Sample) | Using the library directly in a console application, without an API. |
+| [Atc.Kusto.Sample](https://github.com/atc-net/atc-kusto/tree/main/sample/Atc.Kusto.Sample) | Using the library directly in a console application, without an API. Run it with `commands` to see every way to run a management command, against the Kusto emulator. |
 | [Atc.Kusto.Ingestion.Sample](https://github.com/atc-net/atc-kusto/tree/main/sample/Atc.Kusto.Ingestion.Sample) | Every ingestion scenario: modes, tracking, streams, empty input, mapping mismatches, failures. Needs a writable cluster. |
 | [Atc.Kusto.HealthCheck.Sample](https://github.com/atc-net/atc-kusto/tree/main/sample/Atc.Kusto.HealthCheck.Sample) | The cluster health check. |
 | [Atc.Kusto.Analyzer.Sample](https://github.com/atc-net/atc-kusto/tree/main/sample/Atc.Kusto.Analyzer.Sample) | One example per analyzer rule. |
@@ -44,6 +44,13 @@ Uses the library without ASP.NET Core: a `ServiceCollection`, `IKustoProcessorFa
 
 ```bash
 dotnet run --project sample/Atc.Kusto.Sample
+```
+
+With `commands`, it runs every way to run a management command instead: with rows, with parameters and options, as a script with the three error modes, and with a text built in code (see [[Working with Commands]]). These create and drop tables, so they run against the [Kusto emulator](https://learn.microsoft.com/azure/data-explorer/kusto-emulator-overview) and need no sign-in:
+
+```bash
+docker run -d --name kusto-emulator -e ACCEPT_EULA=Y -m 4G -p 8080:8080 mcr.microsoft.com/azuredataexplorer/kustainer-linux:latest
+dotnet run --project sample/Atc.Kusto.Sample -- commands http://localhost:8080
 ```
 
 ---

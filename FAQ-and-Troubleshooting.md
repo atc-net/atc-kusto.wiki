@@ -67,7 +67,7 @@ Temporary errors are retried 3 times (after 3, 6 and 12 seconds). Sign-in failur
 
 #### 🚨 A command fails with `KustoRequestThrottledException`
 
-The cluster is already running as many commands of that kind as it allows, e.g. one ingestion at a time on the smallest clusters. Set `ThrottledRetryDelays` to wait and try again. See [Retrying throttled commands](Working-with-Query-Options#retrying-throttled-commands).
+The cluster is already running as many commands of that kind as it allows, e.g. one ingestion at a time on the smallest clusters. Set `ThrottledRetryDelays` to wait and try again. See [Retrying throttled commands](Working-with-Commands#-retrying-throttled-commands).
 
 #### 🚨 A paged query repeats or skips rows
 

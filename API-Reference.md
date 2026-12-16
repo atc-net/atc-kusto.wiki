@@ -47,15 +47,18 @@ IServiceCollection ConfigureAzureDataExplorer(
 
 ## 🧩 Scripts
 
-See [[Working with Queries]] and [[Working with Streaming Queries]].
+See [[Working with Queries]], [[Working with Commands]] and [[Working with Streaming Queries]].
 
 | Type | Description |
 | --- | --- |
 | `KustoScript` | Abstract base record: loads the embedded `.kusto` file with the same name (`GetQueryText()`) and turns the record's properties into query parameters (`GetParameters()`). Both are virtual. |
 | `KustoCommand` | A command without output. Implements `IKustoCommand`. |
+| `KustoCommand<T>` | A command whose rows are returned as `T[]`. Implements `IKustoCommand<T[]>`. |
+| `KustoDatabaseScriptCommand` | Runs several commands with `.execute database script`. Takes the script and a `KustoScriptErrorMode`, and returns `KustoDatabaseScriptCommandResult[]`. See [Running several commands as a script](Working-with-Commands#-running-several-commands-as-a-script). |
 | `KustoQuery<T>` | A query whose rows are returned as `T[]`. Implements `IKustoQuery<T[]>`. |
 | `KustoStreamingQuery<T>` | A query whose rows are returned one at a time. Override `MapRecord(IDataRecord, JsonSerializerOptions)` to map a row yourself; return `null` to skip it. |
 | `IKustoQuery<T>` | Implement `T? ReadResult(IDataReader reader, JsonSerializerOptions serializerOptions)` to read the result yourself. |
+| `IKustoCommand<T>` | The same for a command that returns rows. |
 | `IKustoCommand`, `IKustoStreamingQuery<T>`, `IKustoScript` | The interfaces behind the base types. |
 
 ---
@@ -67,6 +70,11 @@ Injected for the default connection, or created with `IKustoProcessorFactory`.
 ```csharp
 Task ExecuteCommand(
     IKustoCommand command,
+    AtcCommandOptions? options,                     // optional overload
+    CancellationToken cancellationToken = default);
+
+Task<T?> ExecuteCommand<T>(
+    IKustoCommand<T> command,
     AtcCommandOptions? options,                     // optional overload
     CancellationToken cancellationToken = default);
 
@@ -98,7 +106,7 @@ Each method with an `options` parameter also has an overload without it.
 
 | Method | Retried | Throws on failure | Page |
 | --- | --- | --- | --- |
-| `ExecuteCommand` | Only when throttled, with `ThrottledRetryDelays` set | Yes | [[Working with Queries]] |
+| `ExecuteCommand` | Only when throttled, with `ThrottledRetryDelays` set | Yes | [[Working with Commands]] |
 | `ExecuteQuery` | Yes | Yes, after the retries | [[Working with Queries]] |
 | `ExecutePagedQuery` | Yes, every page | Yes; `null` only for an unreadable continuation token | [[Working with Paged Queries]] |
 | `ExecuteStreamingQuery` | No | Yes, possibly after some rows | [[Working with Streaming Queries]] |
@@ -160,7 +168,7 @@ Both derive from `AtcQueryOptionsBase`. See [[Working with Query Options]].
 
 ### AtcCommandOptions
 
-See [Command options](Working-with-Query-Options#-command-options).
+See [Command options](Working-with-Commands#-command-options).
 
 | Member | Type | Default |
 | --- | --- | --- |

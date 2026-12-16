@@ -102,7 +102,8 @@ See [[Getting Started with Basic]] for the full walkthrough, or [[Getting Starte
 | I want to…                                            | Page                                                                          |
 |-------------------------------------------------------|-------------------------------------------------------------------------------|
 | Set up connections, named connections, JSON settings  | [Working with Configuration](Working-with-Configuration)                       |
-| Write queries, commands and custom result readers     | [Working with Queries](Working-with-Queries)                                   |
+| Write queries and custom result readers               | [Working with Queries](Working-with-Queries)                                   |
+| Run management commands and scripts                   | [Working with Commands](Working-with-Commands)                                 |
 | Page through large results                            | [Working with Paged Queries](Working-with-Paged-Queries)                       |
 | Stream rows as they arrive                            | [Working with Streaming Queries](Working-with-Streaming-Queries)               |
 | Write data into a table                               | [Working with Ingestion](Working-with-Ingestion)                               |
